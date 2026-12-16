@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1B8F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>Nuestro Bolsillo</title>
+<style>
+:root{--bg:#F3F5FB;--card:#fff;--ink:#12142B;--muted:#6C7293;--line:#E7EAF5;--p:#5B3FD9;--p2:#3F2BB5;--inc:#10B981;--exp:#F43F5E;--sf:#F59E0B;--soft:#EEF0FB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);font:15px/1.4 "Plus Jakarta Sans",system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 50% -8%,#E4DEFF 0%,rgba(228,222,255,0) 70%),var(--bg);background-attachment:fixed}
+#app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(120px + env(safe-area-inset-bottom))}
+main>*{margin-bottom:14px}
+h1{font-size:28px;letter-spacing:-.8px;margin:2px 0 4px;font-weight:800}
+h2{font-size:17px;letter-spacing:-.3px;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
+p{margin:0}.ic{flex:none;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 1px 2px rgba(18,20,43,.04),0 14px 30px -18px rgba(18,20,43,.28);transition:transform .15s}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 16px}
+.hello{font-size:23px;font-weight:800;letter-spacing:-.6px}
+.avatar{width:44px;height:44px;border-radius:15px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;box-shadow:0 8px 16px -8px rgba(18,20,43,.5);position:relative}
+.dot{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:var(--inc);border:3px solid var(--bg)}.dot.bad{background:var(--exp)}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:30px;padding:22px;background:linear-gradient(135deg,#2A1B8F 0%,#5B3FD9 58%,#14B8A6 140%);box-shadow:0 22px 40px -16px rgba(91,63,217,.65)}
+.hero:before{content:"";position:absolute;width:240px;height:240px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 66%)}
+.hero:after{content:"";position:absolute;width:200px;height:200px;left:-60px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.55),transparent 70%)}
+.hero>*{position:relative;z-index:1}.hero small{color:#D6D0FF;font-weight:600}
+.hero .big{font-size:44px;font-weight:800;letter-spacing:-1.6px;margin:2px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.glass{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:10px 10px 11px}
+.glass .l{display:flex;align-items:center;gap:5px;font-size:11px;color:#E3DFFF;font-weight:600}.glass .v{font-weight:800;font-size:15px;margin-top:3px;letter-spacing:-.3px}
+.row{display:flex;align-items:center}.sb{justify-content:space-between}.wrap{flex-wrap:wrap;gap:8px}.gap{gap:10px}
+.muted{color:var(--muted)}.sm{font-size:12.5px}.b{font-weight:700}.inc{color:var(--inc)}.exp{color:var(--exp)}.warn{color:#B26A00}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:14px 16px;font:800 15px "Plus Jakarta Sans",system-ui;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 12px 20px -12px rgba(91,63,217,.9);transition:transform .12s,filter .12s}
+.btn:active,.chip:active,.card:active{transform:scale(.97)}
+.btn.soft{background:var(--soft);color:var(--p);box-shadow:none}.btn.sf{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#3A2600;box-shadow:0 12px 20px -12px rgba(245,158,11,.9)}.btn.dg{background:#FFE9ED;color:var(--exp);box-shadow:none}
+.btn:disabled{opacity:.4}.btn.auto{width:auto}.btn.sm2{padding:10px 14px;font-size:13px;border-radius:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid transparent;border-radius:14px;padding:9px 13px;background:var(--soft);color:#3C3F66;font:700 13px "Plus Jakarta Sans",system-ui;transition:all .15s}
+.chip.on{background:var(--c,var(--p));color:#fff;box-shadow:0 8px 16px -10px var(--c,var(--p))}
+input[type=text],input:not([type]),input[type=number],textarea{width:100%;background:#F6F7FD;border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;font:600 16px "Plus Jakarta Sans",system-ui;color:var(--ink);outline:0;transition:border .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 4px rgba(91,63,217,.12)}
+input::placeholder,textarea::placeholder{color:#9AA0C0;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;background:var(--soft);outline:0;margin:12px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--p);box-shadow:0 6px 12px -4px rgba(91,63,217,.7)}
+.mt{margin-top:12px}.mt2{margin-top:7px}.mb{margin-bottom:12px}
+.bar{height:9px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:9px;border-radius:8px}
+.stack{display:flex;height:16px;border-radius:10px;overflow:hidden;background:var(--soft);gap:2px}.stack i{display:block;height:100%}
+.ib{display:inline-flex;align-items:center;justify-content:center;border-radius:15px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:4px 10px;font-weight:800;font-size:12px;background:var(--soft);color:var(--p)}
+.tabs{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:532px;margin:0 auto;display:flex;gap:4px;padding:7px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 18px 40px -14px rgba(18,20,43,.45);z-index:5}
+.tabs button{flex:1;border:0;background:none;color:#8A90B3;font:700 11px "Plus Jakarta Sans",system-ui;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:20px;transition:all .2s}
+.tabs button.on{background:linear-gradient(135deg,#EEE9FF,#E3EAFF);color:var(--p)}.tabs button.on .ic{transform:translateY(-1px) scale(1.1)}
+.banner{position:sticky;top:8px;z-index:4;background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#3A2600;border-radius:18px;padding:12px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 14px 24px -14px rgba(245,158,11,.9)}
+.banner.red{background:linear-gradient(135deg,#FB7185,#F43F5E);color:#fff;box-shadow:0 14px 24px -14px rgba(244,63,94,.9)}
+.pend{background:linear-gradient(160deg,#FFF8E8,#FFEFD0);border:1.5px solid #F6D38A}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+.alert{border:1.5px solid var(--sf);background:linear-gradient(160deg,#fff,#FFF8E8)}.alert.late{border-color:var(--exp);background:linear-gradient(160deg,#fff,#FFF0F3)}
+.mv{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.mv:last-child{border:0;padding-bottom:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal .hd{text-align:center;color:var(--muted);font-weight:800;font-size:12px;padding:2px 0 4px}
+.cal .d{aspect-ratio:1/1.05;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;position:relative;background:#F6F7FD;transition:transform .12s}
+.cal .d:active{transform:scale(.9)}.cal .d.hi{background:#DDF7EC;color:#087A55}.cal .d.he{background:#FFE6EA;color:#C2203B}.cal .d.hi.he{background:linear-gradient(135deg,#DDF7EC 50%,#FFE6EA 50%);color:var(--ink)}
+.cal .d.today{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 10px 18px -10px var(--p)}
+.cal .d.empty{background:none;pointer-events:none}.cal .d i{width:5px;height:5px;border-radius:3px;position:absolute;bottom:5px}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 18px) 16px 90px}.sheet>div{max-width:560px;margin:0 auto}
+.sheet.in{animation:slideUp .35s cubic-bezier(.2,.8,.2,1)}
+.sheet .hdr{background:linear-gradient(135deg,#2A1B8F,#5B3FD9);color:#fff;border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 18px 34px -16px rgba(91,63,217,.7)}
+.modal{position:fixed;inset:0;background:rgba(18,20,43,.55);backdrop-filter:blur(3px);z-index:15;display:flex;align-items:flex-end}
+.modal>div{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:30px 30px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
+.modal.in>div{animation:slideUp .32s cubic-bezier(.2,.8,.2,1)}.grab{width:44px;height:5px;border-radius:3px;background:#D7DBEE;margin:0 auto 14px}
+.err{background:#FFE9ED;color:#C2203B;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-weight:700}
+.empty{text-align:center;padding:10px 0;color:var(--muted)}.empty .ib{margin:0 auto 10px}
+.code{font:800 17px ui-monospace,Menlo,monospace;letter-spacing:.6px;word-break:break-all;background:linear-gradient(135deg,#F1EEFF,#E8F6F4);border:1.5px dashed #BDB2F5;border-radius:16px;padding:15px;text-align:center;color:var(--p2)}
+.gh{display:flex;align-items:center;gap:10px;margin:18px 2px 10px}.gh b{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}.legend span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}.legend i{width:10px;height:10px;border-radius:4px}
+.pcbox{background:#F6F7FD;border-radius:18px;padding:12px 14px;margin-top:14px}
+.welcome{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:center}
+.logo{width:76px;height:76px;border-radius:26px;background:linear-gradient(135deg,#2A1B8F,#5B3FD9 60%,#14B8A6);display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:18px;box-shadow:0 22px 34px -14px rgba(91,63,217,.8)}
+#toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,10px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:18px;opacity:0;transition:all .25s;z-index:30;pointer-events:none;max-width:90%;font-weight:700;box-shadow:0 16px 30px -12px rgba(0,0,0,.5)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes grow{from{width:0}}
+.enter>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}.enter>*:nth-child(2){animation-delay:.05s}.enter>*:nth-child(3){animation-delay:.1s}.enter>*:nth-child(4){animation-delay:.15s}.enter>*:nth-child(5){animation-delay:.2s}.enter>*:nth-child(n+6){animation-delay:.25s}
+.enter .bar i,.enter .stack i{animation:grow .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<input type="file" id="proofIn" accept="image/*" hidden>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, increment, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDuEyA9UasvArZBFyTmnqdZ-1GbMSRM7qU",
+  authDomain: "nuestro-bomsillo.firebaseapp.com",
+  projectId: "nuestro-bomsillo",
+  storageBucket: "nuestro-bomsillo.firebasestorage.app",
+  messagingSenderId: "72773299085",
+  appId: "1:72773299085:web:8c27d83e74c1dbeae3abc4"
+};
+const app = initializeApp(firebaseConfig);
+let db;
+try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+catch (e) { db = getFirestore(app); }
+
+/* ---------- iconos ---------- */
+const IC={
+home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
+cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+bus:'<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
+card:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+phone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+food:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+calendar:'<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.3l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2.2-1.3L14 3h-4l-.4 2.5a7 7 0 0 0-2.2 1.3l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .9.1 1.3l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2.2 1.3L10 21h4l.4-2.5a7 7 0 0 0 2.2-1.3l2.3 1 2-3.4-2-1.5c.1-.4.1-.9.1-1.3z"/>',
+cash:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+swap:'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+up:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+down:'<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+clip:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.42" x2="8.59" y1="6.51" y2="10.49"/>',
+copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+pie:'<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>'
+};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${IC[n]||IC.wallet}</svg>`;
+const badge=(n,c,s=44)=>`<span class="ib" style="width:${s}px;height:${s}px;background:${c}1F;color:${c}">${ic(n,Math.round(s*.5))}</span>`;
+
+/* ---------- utilidades ---------- */
+const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DAYS=['L','M','X','J','V','S','D'];
+const METHODS=['Efectivo','Nequi','Daviplata','Transferencia','Otro'];
+const MI={Efectivo:'cash',Nequi:'phone',Daviplata:'phone',Transferencia:'swap',Otro:'plus'};
+const MC={Efectivo:'#10B981',Nequi:'#A21CAF',Daviplata:'#E11D48',Transferencia:'#3B82F6',Otro:'#6C7293'};
+const CATS=[['Comida','food','#10B981'],['Transporte','bus','#3B82F6'],['Hogar','home','#5B3FD9'],['Salud','heart','#F43F5E'],['Niño','smile','#EC4899'],['Ocio','music','#F59E0B'],['Otros','wallet','#6C7293']];
+const expIc=n=>(CATS.find(c=>c[0]===n)||(n==='Pagos fijos'?['','card','#F43F5E']:CATS[6]));
+const CATB=[['Vivienda','home','#5B3FD9'],['Servicios','zap','#F59E0B'],['Deudas','card','#F43F5E'],['Familia','smile','#EC4899'],['Comida','cart','#10B981'],['Transporte','bus','#3B82F6'],['Otros','wallet','#6C7293']];
+const catOf=n=>CATB.find(c=>c[0]===n)||CATB[6];
+const SUGG=[['Arriendo','Vivienda'],['Servicios','Servicios'],['Internet','Servicios'],['Celular','Deudas'],['Mercado','Comida'],['Transporte','Transporte'],['Deuda','Deudas']];
+const AV={c:'linear-gradient(135deg,#5B3FD9,#3B82F6)',j:'linear-gradient(135deg,#EC4899,#F59E0B)'};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const toNum=v=>Number(String(v||'').replace(/[^\d]/g,''))||0;
+const money=n=>{const v=Math.round(Number(n)||0);return (v<0?'-$':'$')+Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const $=s=>document.querySelector(s);
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+const shortD=k=>{const [,m,d]=k.split('-').map(Number);return `${d} ${MONTHS[m-1].slice(0,3).toLowerCase()}`};
+
+/* ---------- estado ---------- */
+const now=new Date();
+let S={code:ls.get('nb_code'),me:ls.get('nb_me'),names:{c:'Cristian',j:'Jessica'},incomes:[],expenses:[],bills:[],pending:[]};
+let U={tab:0,y:now.getFullYear(),m:now.getMonth(),day:null,err:'',join:'',paste:'',fx:'page',pay:null,newBill:false,
+  inc:{c:{amt:'',m:'Efectivo'},j:{amt:'',m:'Efectivo'}},exp:{amt:'',note:'',m:'Efectivo',c:'Comida'},
+  bill:{name:'',amt:'',freq:'mensual',day:'1',owner:ls.get('nb_me')||'c',cat:'Otros',pct:10}};
+window.U=U;
+let unsub=[],installEv=null,proofFor=null,shown=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;render()});
+
+const col=n=>collection(db,'couples',S.code,n);
+const dref=(n,id)=>doc(db,'couples',S.code,n,id);
+
+function listen(){
+  unsub.forEach(f=>f());unsub=[];
+  if(!S.code)return;
+  ['incomes','expenses','bills','pending'].forEach(n=>{
+    unsub.push(onSnapshot(col(n),snap=>{S[n]=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.createdAt||a.created||0)-(b.createdAt||b.created||0));U.err='';render()},
+      err=>{U.err=err.code==='permission-denied'?'Firebase rechazó el acceso. Revisa que las reglas de Firestore estén publicadas.':('Sin conexión con la base de datos: '+err.message);render()}));
+  });
+  unsub.push(onSnapshot(dref('meta','settings'),snap=>{if(snap.exists()){const d=snap.data();if(d.names)S.names=d.names}render()},()=>{}));
+}
+
+/* ---------- vencimientos ---------- */
+const parseD=s=>new Date(s+'T00:00:00');
+function occs(b,y,m){
+  const d1=Math.min(Math.max(Number(b.dueDay)||1,1),b.freq==='quincenal'?15:31);
+  const last=new Date(y,m+1,0).getDate();
+  return (b.freq==='quincenal'?[d1,d1+15]:[d1]).map(d=>new Date(y,m,Math.min(d,last)));
+}
+function firstOcc(b,from,inclusive){
+  for(let i=0;i<30;i++){const dt=new Date(from.getFullYear(),from.getMonth()+i,1);
+    for(const o of occs(b,dt.getFullYear(),dt.getMonth()))if(inclusive?o>=from:o>from)return o}
+  return from;
+}
+function currentDue(b){
+  if(b.paidUntil)return firstOcc(b,parseD(b.paidUntil),false);
+  const st=b.createdAt?new Date(new Date(b.createdAt).toDateString()):new Date(new Date().toDateString());
+  return firstOcc(b,st,true);
+}
+function dueInfo(b){
+  const d=currentDue(b),t=new Date(new Date().toDateString()),n=Math.round((d-t)/864e5);
+  return{d,n,txt:n<0?`Retrasado ${-n} ${-n===1?'día':'días'}`:n===0?'Hoy toca pagar':n===1?'Mañana':`en ${n} días`,cls:n<0?'exp':n===0?'warn':'muted'};
+}
+const dueList=()=>S.bills.map(b=>({b,i:dueInfo(b)})).sort((x,y)=>x.i.d-y.i.d);
+const whoPhrase=b=>(b.owner==='a'||!b.owner)?`Tienen que pagar ${b.name}`:(b.owner===S.me?`Tienes que pagar ${b.name}`:`${S.names[b.owner]} tiene que pagar ${b.name}`);
+const whoShort=b=>(b.owner==='a'||!b.owner)?'Los dos':S.names[b.owner];
+function billIc(b){const n=(b.name||'').toLowerCase();
+  if(/celular|plan |saldo|m[oó]vil/.test(n+' '))return'phone';
+  if(/internet|wifi/.test(n))return'wifi';
+  if(/arriendo|casa|renta|vivienda|alquiler/.test(n))return'home';
+  if(/luz|energ|agua|gas|servicio/.test(n))return'zap';
+  if(/mercado|comida|super/.test(n))return'cart';
+  if(/deuda|cr[eé]dito|pr[eé]stamo|cuota/.test(n))return'card';
+  return catOf(b.cat)[1]}
+const billC=b=>catOf(b.cat)[2];
+const pctOf=b=>Math.max(0,Number(b.pct)||0);
+const totalPct=(skip)=>S.bills.reduce((s,b)=>s+(b.id===skip?0:pctOf(b)),0);
+
+/* ---------- lógica de negocio ---------- */
+const totals=()=>{const inc=sum(S.incomes,'amount'),exp=sum(S.expenses,'amount'),saved=sum(S.bills,'saved');return{inc,exp,saved,free:inc-exp-saved}};
+const fail=e=>toast('No se pudo guardar: '+(e&&e.message||e));
+
+function addIncome({person,amount,method,date,note,source}){
+  const open=S.bills.map(b=>({b,rem:Math.max(0,(b.amount||0)-(b.saved||0)),pc:pctOf(b)})).filter(x=>x.rem>0&&x.pc>0);
+  const tp=open.reduce((s,x)=>s+x.pc,0),k=tp>100?100/tp:1;
+  const allocations=open.map(x=>({billId:x.b.id,name:x.b.name,pct:x.pc,amount:Math.min(x.rem,Math.round(amount*x.pc*k/100))})).filter(a=>a.amount>0);
+  const b=writeBatch(db),id=uid();
+  b.set(dref('incomes',id),{person,amount,method,date,note:note||'',source:source||'manual',createdAt:Date.now()});
+  allocations.forEach(a=>b.update(dref('bills',a.billId),{saved:increment(a.amount)}));
+  if(allocations.length)b.set(dref('pending',uid()),{incomeId:id,incomeAmount:amount,amount:sum(allocations,'amount'),method,allocations,done:false,needsProof:method!=='Efectivo',by:person,createdAt:Date.now()});
+  b.commit().catch(fail);
+}
+function removeIncome(id){
+  const b=writeBatch(db),p=S.pending.find(x=>x.incomeId===id);
+  if(p){p.allocations.forEach(a=>{if(S.bills.some(x=>x.id===a.billId))b.update(dref('bills',a.billId),{saved:increment(-a.amount)})});b.delete(dref('pending',p.id))}
+  b.delete(dref('incomes',id));b.commit().catch(fail);
+}
+function payBill(bl,full){
+  const amt=full?bl.amount:(bl.saved||0),b=writeBatch(db);
+  if(amt>0)b.set(dref('expenses',uid()),{date:ymd(new Date()),amount:amt,category:'Pagos fijos',method:'Otro',note:bl.name,createdAt:Date.now()});
+  b.update(dref('bills',bl.id),{saved:0,paidUntil:ymd(currentDue(bl))});b.commit().catch(fail);
+}
+function makeIcs(){
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),t0=new Date(new Date().toDateString());
+  const e2=s=>String(s).replace(/[\\,;]/g,m=>'\\'+m);
+  const ev=S.bills.map(b=>{
+    const d1=Math.min(Math.max(Number(b.dueDay)||1,1),b.freq==='quincenal'?15:31);
+    const ds=[...new Set((b.freq==='quincenal'?[d1,d1+15]:[d1]).map(d=>Math.min(d,28)))];
+    let first=null;for(let i=0;i<3&&!first;i++)for(const d of ds){const o=new Date(t0.getFullYear(),t0.getMonth()+i,d);if(o>=t0){first=o;break}}
+    const day=`${first.getFullYear()}${pad(first.getMonth()+1)}${pad(first.getDate())}`;
+    const mine=b.owner==='a'||!b.owner||b.owner===S.me;
+    const title=mine?`Pagar ${b.name} ${money(b.amount)}`:`${S.names[b.owner]} paga ${b.name} ${money(b.amount)}`;
+    return ['BEGIN:VEVENT',`UID:nb-${b.id}-${S.me}@bolsillo`,`DTSTAMP:${stamp}`,`DTSTART:${day}T080000`,`DTEND:${day}T083000`,`RRULE:FREQ=MONTHLY;BYMONTHDAY=${ds.join(',')}`,`SUMMARY:${e2(title)}`,
+      'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e2(title)}`,'TRIGGER:PT0S','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e2('Mañana: '+title)}`,'TRIGGER:-P1D','END:VALARM','END:VEVENT'].join('\r\n');
+  }).join('\r\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nuestro Bolsillo//ES','CALSCALE:GREGORIAN',ev,'END:VCALENDAR'].join('\r\n');
+}
+const saveSettings=()=>setDoc(dref('meta','settings'),{names:S.names},{merge:true}).catch(fail);
+
+/* ---------- pegar texto del pago ---------- */
+const IN_RE=/(recibiste|te lleg[oó]|te (ha |han )?(envi[oó]|enviaron|consign|transfir|deposit|pag[oó]|pagaron)|has recibido|dinero recibido|abono)/i;
+function parseCOP(t){const m=String(t).match(/\$\s?([\d.,]+)/);if(!m)return 0;let v=m[1].replace(/[.,]+$/,'');if(/,\d{1,2}$/.test(v))v=v.replace(/,\d{1,2}$/,'');return Number(v.replace(/[.,]/g,''))||0}
+
+/* ---------- captura del bolsillo (lectura de texto) ---------- */
+let tessP=null;
+const loadTess=()=>tessP||(tessP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{tessP=null;no(new Error('sin red'))};document.head.appendChild(s)}));
+$('#proofIn').addEventListener('change',async ev=>{
+  const f=ev.target.files[0];ev.target.value='';
+  const p=S.pending.find(x=>x.id===proofFor);if(!f||!p)return;
+  toast('Leyendo la captura…');
+  let res='err';
+  try{await loadTess();const r=await window.Tesseract.recognize(f,'eng');res=r.data.text.replace(/[^\d]/g,'').includes(String(Math.round(p.amount)))?'ok':'no'}catch(e){}
+  if(res==='ok'){finish(p.id);toast('Listo, verificado')}
+  else if(confirm(res==='no'?`No encontré ${money(p.amount)} en la captura. ¿Confirmar igual?`:'No pude leer la captura. ¿Confirmar igual?'))finish(p.id);
+});
+const finish=id=>setDoc(dref('pending',id),{done:true,doneAt:Date.now()},{merge:true}).catch(fail);
+
+/* ---------- acciones ---------- */
+const clampPct=(v,skip)=>Math.max(0,Math.min(Math.round(Number(v)||0),100-totalPct(skip)));
+window.A={
+  tab:i=>{U.tab=i;U.fx='page';window.scrollTo(0,0);render()},
+  go:n=>{const d=new Date(U.y,U.m+n,1);U.y=d.getFullYear();U.m=d.getMonth();render()},
+  openDay:k=>{U.day=k;U.fx='sheet';render()},closeDay:()=>{U.day=null;render()},
+  incM:(m,p)=>{U.inc[p].m=m;render()},expM:m=>{U.exp.m=m;render()},expC:c=>{U.exp.c=c;render()},
+  addInc:p=>{const a=toNum(U.inc[p].amt);if(!a)return;addIncome({person:p,amount:a,method:U.inc[p].m,date:U.day});U.inc[p].amt='';render();toast('Pago agregado')},
+  delInc:id=>removeIncome(id),
+  addExp:()=>{const a=toNum(U.exp.amt);if(!a)return;setDoc(dref('expenses',uid()),{date:U.day,amount:a,note:U.exp.note,method:U.exp.m,category:U.exp.c,createdAt:Date.now()}).catch(fail);U.exp.amt='';U.exp.note='';render();toast('Gasto agregado')},
+  delExp:id=>{writeBatch(db).delete(dref('expenses',id)).commit().catch(fail)},
+  billF:f=>{U.bill.freq=f;render()},billO:o=>{U.bill.owner=o;render()},billCat:c=>{U.bill.cat=c;render()},
+  billS:i=>{const s=SUGG[i];U.bill.name=s[0];U.bill.cat=s[1];render()},
+  newOpen:()=>{U.bill.pct=clampPct(Math.min(U.bill.pct,10)||10);U.newBill=true;U.fx='modal';render()},newClose:()=>{U.newBill=false;render()},
+  addBill:()=>{const b=U.bill,a=toNum(b.amt);if(!b.name.trim()||!a){toast('Falta el nombre o el valor');return}
+    setDoc(dref('bills',uid()),{name:b.name.trim(),amount:a,freq:b.freq,dueDay:toNum(b.day)||1,owner:b.owner||'c',cat:b.cat,pct:clampPct(b.pct),saved:0,createdAt:Date.now()}).catch(fail);
+    U.bill={name:'',amt:'',freq:'mensual',day:'1',owner:S.me||'c',cat:'Otros',pct:10};U.newBill=false;render();toast('Pago guardado')},
+  pctLive:(id,v)=>{const l=document.getElementById('pcl-'+id),e=document.getElementById('pce-'+id);if(l)l.textContent=v+'%';if(e)e.textContent=`De $100.000 que entren, ${money(v*1000)} van aquí`},
+  pctSave:(id,v)=>{const n=clampPct(v,id);setDoc(dref('bills',id),{pct:n},{merge:true}).catch(fail);if(n!==Math.round(Number(v)))toast(`Solo queda ${n}% disponible`)},
+  delBill:id=>{if(confirm('¿Borrar este pago fijo?'))writeBatch(db).delete(dref('bills',id)).commit().catch(fail)},
+  payAsk:id=>{U.pay=id;U.fx='modal';render()},payClose:()=>{U.pay=null;render()},
+  payDone:full=>{const b=S.bills.find(x=>x.id===U.pay);U.pay=null;if(b){payBill(b,full);toast('Listo: en $0 hasta el próximo pago')}render()},
+  ics:()=>{if(!S.bills.length){toast('Primero crea un pago fijo');return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeIcs()],{type:'text/calendar'}));a.download='recordatorios-bolsillo.ics';document.body.appendChild(a);a.click();a.remove();toast('Ábrelo con Calendario para guardar los avisos')},
+  resetNums:()=>{if(!confirm('Se borran TODOS los ingresos, gastos y apartados de los dos celulares. Los pagos fijos se mantienen. ¿Seguro?'))return;
+    const b=writeBatch(db);S.incomes.forEach(x=>b.delete(dref('incomes',x.id)));S.expenses.forEach(x=>b.delete(dref('expenses',x.id)));S.pending.forEach(x=>b.delete(dref('pending',x.id)));S.bills.forEach(x=>b.update(dref('bills',x.id),{saved:0}));
+    b.commit().then(()=>toast('Todo quedó en cero')).catch(fail)},
+  donePend:id=>{const p=S.pending.find(x=>x.id===id);if(!p)return;if(!p.needsProof){finish(id);return}proofFor=id;$('#proofIn').click()},
+  forcePend:id=>{if(confirm('¿Confirmas que ya lo apartaste, sin captura?'))finish(id)},
+  paste:()=>{const t=U.paste,a=parseCOP(t);if(!a||!IN_RE.test(t)){toast('No encontré un pago recibido en ese texto');return}
+    const m=/nequi/i.test(t)?'Nequi':/daviplata/i.test(t)?'Daviplata':'Transferencia';
+    addIncome({person:S.me,amount:a,method:m,date:ymd(new Date()),note:t.slice(0,90),source:'texto pegado'});U.paste='';render();toast(`Entraron ${money(a)}`)},
+  create:()=>{const al='abcdefghjkmnpqrstuvwxyz23456789',r=new Uint32Array(20);crypto.getRandomValues(r);setCode([...r].map(x=>al[x%al.length]).join(''))},
+  join:()=>{const c=U.join.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<12){toast('Ese código se ve muy corto');return}setCode(c)},
+  me:p=>{S.me=p;ls.set('nb_me',p);U.fx='page';render()},
+  names:(p,v)=>{S.names[p]=v||S.names[p];saveSettings();render()},
+  copy:()=>{navigator.clipboard.writeText(S.code).then(()=>toast('Código copiado'),()=>toast('No pude copiar'))},
+  share:()=>{const t=`Nuestro Bolsillo\nMi código: ${S.code}`;navigator.share?navigator.share({text:t}).catch(()=>{}):A.copy()},
+  leave:()=>{if(confirm('Este celular dejará de ver los datos hasta que escribas el código otra vez. Los datos NO se borran.')){unsub.forEach(f=>f());ls.del('nb_code');ls.del('nb_me');S.code=null;S.me=null;S.incomes=[];S.expenses=[];S.bills=[];S.pending=[];U.fx='page';render()}},
+  install:()=>{if(installEv){installEv.prompt();installEv=null}}
+};
+function setCode(c){S.code=c;ls.set('nb_code',c);listen();U.fx='page';render()}
+
+/* ---------- piezas de vista ---------- */
+const fmtCode=c=>(c.match(/.{1,5}/g)||[]).join('-');
+const mchips=(cur,fn,extra='')=>`<div class="row wrap">${METHODS.map(v=>`<button class="chip ${v===cur?'on':''}" style="--c:${MC[v]}" onclick="${fn}('${v}'${extra})">${ic(MI[v],16)}${v}</button>`).join('')}</div>`;
+const cchips=(cur,fn)=>`<div class="row wrap">${CATS.map(([n,i,c])=>`<button class="chip ${n===cur?'on':''}" style="--c:${c}" onclick="${fn}('${n}')">${ic(i,16)}${n}</button>`).join('')}</div>`;
+const empty=(i,c,t,s)=>`<div class="empty">${badge(i,c,54)}<div class="b" style="color:var(--ink)">${t}</div><div class="sm">${s}</div></div>`;
+
+function welcome(){
+  if(!S.code)return `<div class="welcome enter"><div class="logo">${ic('wallet',38)}</div><h1>Nuestro Bolsillo</h1><p class="muted mb" style="font-size:16px">Lo que entra, lo que sale y lo que hay que apartar, para los dos.</p>
+  <div class="card"><h2>${ic('plus',20)}Es la primera vez</h2><p class="muted mb">Crea un código de pareja. Luego escríbelo en el celular de la otra persona.</p><button class="btn" onclick="A.create()">Crear código nuevo</button></div>
+  <div class="card"><h2>${ic('users',20)}Ya tengo un código</h2><input id="joinIn" placeholder="Escribe el código de tu pareja" autocapitalize="none" autocomplete="off" value="${esc(U.join)}" oninput="U.join=this.value"><button class="btn soft mt" onclick="A.join()">Conectar</button></div></div>`;
+  return `<div class="welcome enter"><div class="logo">${ic('user',36)}</div><h1>¿Quién eres?</h1><p class="muted mb">Los pagos que registres en este celular se anotan a esta persona.</p>
+  <button class="btn mb" onclick="A.me('c')">Soy ${esc(S.names.c)}</button><button class="btn soft mb" onclick="A.me('j')">Soy ${esc(S.names.j)}</button>
+  <div class="card"><h2>${ic('users',20)}Tu código de pareja</h2><div class="code">${fmtCode(S.code)}</div><p class="muted sm mt2">Escríbelo en el otro celular. No lo compartas con nadie más.</p></div></div>`;
+}
+
+function home(){
+  const t=totals(),mk=ymd(new Date()).slice(0,7),h=new Date().getHours();
+  const mi=sum(S.incomes.filter(x=>(x.date||'').startsWith(mk)),'amount'),mo=sum(S.expenses.filter(x=>(x.date||'').startsWith(mk)),'amount');
+  const pend=S.pending.filter(p=>!p.done),list=dueList(),hot=list.filter(x=>x.i.n<=0),late=hot.some(x=>x.i.n<0);
+  const mv=[...S.incomes.map(x=>({t:'i',date:x.date||'',amount:x.amount,label:`${S.names[x.person]||''} · ${x.method}`,m:x.method,ts:x.createdAt||0})),
+            ...S.expenses.map(x=>({t:'e',date:x.date||'',amount:x.amount,label:x.note||x.category,cat:x.category,m:x.method,ts:x.createdAt||0}))]
+    .sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts).slice(0,6);
+  const nm=S.names[S.me]||'';
+  return `<div class="top"><div><div class="muted sm b">${h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches'}</div><div class="hello">Hola, ${esc(nm)}</div></div><div class="avatar" style="background:${AV[S.me]||AV.c}">${esc(nm.charAt(0).toUpperCase())}<span class="dot ${U.err?'bad':''}"></span></div></div>
+  <div class="hero"><small>Libre para gastar</small><div class="big" id="freeNum">${money(t.free)}</div><small>Ya descontado lo apartado para tus pagos</small>
+  <div class="tiles">${[['up','Entró este mes',mi],['down','Salió este mes',mo],['lock','Apartado',t.saved]].map(([i,l,v])=>`<div class="glass"><div class="l">${ic(i,14)}${l}</div><div class="v">${money(v)}</div></div>`).join('')}</div></div>
+  ${hot.length?`<div class="card alert ${late?'late':''}"><h2 style="color:${late?'var(--exp)':'#B26A00'}">${ic('alert',20)}${late?'Pagos atrasados y de hoy':'Hoy toca pagar'}</h2>
+    ${hot.map(x=>`<div class="row gap mb">${badge(billIc(x.b),billC(x.b),40)}<span style="flex:1"><b>${esc(x.b.name)} · ${money(x.b.amount)}</b><div class="muted sm">${esc(whoPhrase(x.b))}</div></span><span class="${x.i.cls} b sm" style="text-align:right">${x.i.txt}</span></div>`).join('')}
+    <button class="btn soft sm2" onclick="A.tab(2)">Ir a Pagos</button></div>`:''}
+  ${pend.map(p=>`<div class="card pend"><div class="row gap mb"><span class="pulse">${badge('bell','#F59E0B',46)}</span><div><div class="b sm" style="color:#8A5B00">Entraron ${money(p.incomeAmount)} por ${esc(p.method)}${p.by?' · '+esc(S.names[p.by]||''):''}</div><div style="font-size:25px;font-weight:800;letter-spacing:-.8px">Aparta ${money(p.amount)}</div></div></div>
+    ${p.allocations.map(a=>`<div class="row sb sm" style="padding:3px 0"><span class="muted">${esc(a.name)}${a.pct?` · ${a.pct}%`:''}</span><b>${money(a.amount)}</b></div>`).join('')}
+    <p class="mt mb sm" style="color:#6B4A0A">${p.needsProof?'Crea un bolsillo en tu app y sube la captura donde se vea el valor.':'Sepáralo del efectivo y márcalo.'}</p>
+    <button class="btn sf" onclick="A.donePend('${p.id}')">${ic(p.needsProof?'cam':'check',19)}${p.needsProof?'Subir captura del bolsillo':'Ya lo separé'}</button>
+    ${p.needsProof?`<button class="btn soft mt2 sm2" onclick="A.forcePend('${p.id}')">Confirmar sin captura</button>`:''}</div>`).join('')}
+  <div class="card"><h2>${ic('clip',20)}¿Te pagaron?</h2><p class="muted mb sm">Copia el mensaje de Nequi o Daviplata y pégalo aquí.</p>
+    <textarea id="pasteIn" rows="2" placeholder="Ej: Recibiste $60.000 de JUAN PEREZ" oninput="U.paste=this.value">${esc(U.paste)}</textarea>
+    <button class="btn mt" onclick="A.paste()">${ic('plus',18)}Registrar pago</button></div>
+  <div class="card"><h2>${ic('calendar',20)}Próximos pagos</h2>${!list.length?empty('wallet','#5B3FD9','Aún no hay pagos fijos','Créalos en la pestaña Pagos'):''}
+  ${list.map(({b,i})=>{const pc=b.amount?(b.saved||0)/b.amount*100:0,c=billC(b);
+    return `<div class="row gap" style="margin-bottom:16px">${badge(billIc(b),c,44)}<div style="flex:1;min-width:0"><div class="row sb"><span class="b">${esc(b.name)}</span><span class="${i.cls} b sm">${i.txt}</span></div>
+    <div class="bar mt2"><i style="width:${Math.min(100,pc)}%;background:linear-gradient(90deg,${c},${c}AA)"></i></div><div class="muted sm mt2">${money(b.saved||0)} de ${money(b.amount)}</div></div></div>`}).join('')}</div>
+  <div class="card"><h2>${ic('refresh',20)}Últimos movimientos</h2>${!mv.length?empty('wallet','#6C7293','Sin movimientos','Anota el primer pago en el calendario'):''}
+  ${mv.map(x=>{const e=x.t==='e',[,i,c]=e?expIc(x.cat):['','up','#10B981'];return `<div class="mv">${badge(e?i:'up',e?c:'#10B981',40)}<div style="flex:1;min-width:0"><div class="b" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.label)}</div><div class="muted sm">${shortD(x.date||'0-0-0')} · ${esc(x.m||'')}</div></div><b class="${e?'exp':'inc'}">${e?'-':'+'}${money(x.amount)}</b></div>`}).join('')}</div>`;
+}
+
+function person(p,k){
+  const list=S.incomes.filter(x=>x.date===k&&x.person===p),f=U.inc[p];
+  return `<div class="card"><div class="row gap mb"><span class="avatar" style="width:40px;height:40px;border-radius:13px;background:${AV[p]}">${esc((S.names[p]||'?').charAt(0).toUpperCase())}</span><h2 style="margin:0">Trabajo de ${esc(S.names[p])}</h2></div>
+  ${list.map(x=>`<div class="mv">${badge(MI[x.method]||'plus',MC[x.method]||'#6C7293',38)}<div style="flex:1"><b class="inc">+${money(x.amount)}</b><div class="muted sm">${esc(x.method)}${x.source&&x.source!=='manual'?' · automático':''}</div></div><button class="chip" style="color:var(--exp)" onclick="A.delInc('${x.id}')">${ic('trash',16)}</button></div>`).join('')}
+  <input id="ia-${p}" inputmode="numeric" placeholder="¿Cuánto le pagaron hoy?" value="${esc(f.amt)}" oninput="U.inc['${p}'].amt=this.value" style="margin-top:6px">
+  <div class="mt mb">${mchips(f.m,'A.incM',`,'${p}'`)}</div>
+  <button class="btn" onclick="A.addInc('${p}')">${ic('plus',18)}Agregar pago</button></div>`;
+}
+function daySheet(){
+  const k=U.day,[y,mo,d]=k.split('-').map(Number);
+  const inc=sum(S.incomes.filter(x=>x.date===k),'amount'),ex=S.expenses.filter(x=>x.date===k),exs=sum(ex,'amount'),e=U.exp;
+  return `<div class="sheet ${U.fx==='sheet'?'in':''}"><div><div class="hdr"><div class="row sb"><div><div style="font-size:24px;font-weight:800;letter-spacing:-.6px">${d} de ${MONTHS[mo-1]}</div><div style="color:#D6D0FF" class="sm b">Entró ${money(inc)} · Salió ${money(exs)}</div></div><button class="chip" onclick="A.closeDay()">${ic('x',18)}Cerrar</button></div>
+  <div style="margin-top:14px;color:#D6D0FF" class="sm b">Debería quedar del día</div><div style="font-size:36px;font-weight:800;letter-spacing:-1.2px">${money(inc-exs)}</div></div>
+  ${person('c',k)}${person('j',k)}
+  <div class="card"><h2>${ic('down',20)}Gastos del día</h2>
+  ${ex.map(x=>{const [,i,c]=expIc(x.category);return `<div class="mv">${badge(i,c,38)}<div style="flex:1;min-width:0"><b class="exp">-${money(x.amount)}</b><div class="muted sm">${esc(x.note||x.category)} · ${esc(x.method)}</div></div><button class="chip" style="color:var(--exp)" onclick="A.delExp('${x.id}')">${ic('trash',16)}</button></div>`}).join('')}
+  <input id="ea" inputmode="numeric" placeholder="Monto" value="${esc(e.amt)}" oninput="U.exp.amt=this.value" style="margin-top:6px">
+  <input id="en" class="mt2" placeholder="¿En qué fue? (opcional)" value="${esc(e.note)}" oninput="U.exp.note=this.value">
+  <div class="mt">${cchips(e.c,'A.expC')}</div><div class="mt mb">${mchips(e.m,'A.expM')}</div>
+  <button class="btn" onclick="A.addExp()">${ic('plus',18)}Agregar gasto</button></div></div></div>`;
+}
+function calendar(){
+  const {y,m}=U,first=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),mk=`${y}-${pad(m+1)}`,today=ymd(new Date());
+  let cells='';for(let i=0;i<first;i++)cells+='<div class="d empty"></div>';
+  for(let d=1;d<=len;d++){const k=`${mk}-${pad(d)}`,hi=S.incomes.some(x=>x.date===k),he=S.expenses.some(x=>x.date===k);
+    cells+=`<div class="d ${k===today?'today':''} ${hi?'hi':''} ${he?'he':''}" onclick="A.openDay('${k}')">${d}</div>`}
+  const mi=sum(S.incomes.filter(x=>(x.date||'').startsWith(mk)),'amount'),mo=sum(S.expenses.filter(x=>(x.date||'').startsWith(mk)),'amount');
+  return `<div class="card"><div class="row sb mb"><button class="chip" onclick="A.go(-1)">${ic('left',18)}</button><b style="font-size:19px;letter-spacing:-.4px">${MONTHS[m]} ${y}</b><button class="chip" onclick="A.go(1)">${ic('right',18)}</button></div>
+  <div class="cal">${DAYS.map(d=>`<div class="hd">${d}</div>`).join('')}${cells}</div>
+  <div class="row gap sm muted mt" style="justify-content:center"><span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:4px;background:#BFEFDC"></i>Entró</span><span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:4px;background:#FFC9D2"></i>Salió</span><span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:4px;background:var(--p)"></i>Hoy</span></div></div>
+  <div class="card"><h2>${ic('pie',20)}Resumen de ${MONTHS[m]}</h2><div class="row sb"><div>${badge('up','#10B981',38)}<div class="muted sm mt2">Entró</div><b class="inc" style="font-size:19px">${money(mi)}</b></div><div>${badge('down','#F43F5E',38)}<div class="muted sm mt2">Salió</div><b class="exp" style="font-size:19px">${money(mo)}</b></div><div>${badge('wallet','#5B3FD9',38)}<div class="muted sm mt2">Queda</div><b style="font-size:19px">${money(mi-mo)}</b></div></div></div>`;
+}
+
+function billCard({b:x,i}){
+  const pc=x.amount?(x.saved||0)/x.amount*100:0,c=billC(x),p=pctOf(x),mx=100-totalPct(x.id);
+  return `<div class="card"><div class="row gap">${badge(billIc(x),c,48)}<div style="flex:1;min-width:0"><div class="b" style="font-size:16.5px">${esc(x.name)}</div><div class="muted sm">${x.freq==='mensual'?'Mensual':'Quincenal'} · ${esc(whoShort(x))}</div></div>
+   <div style="text-align:right"><div class="b" style="font-size:17px">${money(x.amount)}</div><div class="${i.cls} sm b">${i.txt}</div></div></div>
+   <div class="bar mt"><i style="width:${Math.min(100,pc)}%;background:linear-gradient(90deg,${c},${c}AA)"></i></div>
+   <div class="row sb muted sm mt2"><span>Apartado ${money(x.saved||0)}</span><span>Vence el ${i.d.getDate()} de ${MONTHS[i.d.getMonth()].slice(0,3).toLowerCase()}</span></div>
+   <div class="pcbox"><div class="row sb"><span class="b sm">Porcentaje de cada ingreso</span><span class="pill" id="pcl-${x.id}">${p}%</span></div>
+   <input type="range" id="pc-${x.id}" min="0" max="${Math.max(mx,p)}" step="1" value="${p}" oninput="A.pctLive('${x.id}',this.value)" onchange="A.pctSave('${x.id}',this.value)">
+   <div class="muted sm" id="pce-${x.id}">De $100.000 que entren, ${money(p*1000)} van aquí</div></div>
+   <div class="row gap mt"><button class="btn" onclick="A.payAsk('${x.id}')">${ic('check',18)}Pagado en totalidad</button><button class="btn dg auto" onclick="A.delBill('${x.id}')" aria-label="Borrar">${ic('trash',18)}</button></div></div>`;
+}
+function bills(){
+  const tp=totalPct(),list=dueList();
+  const groups=CATB.map(([n,i,c])=>({n,i,c,items:list.filter(x=>(catOf(x.b.cat)[0])===n)})).filter(g=>g.items.length);
+  return `<button class="btn" onclick="A.newOpen()">${ic('plus',19)}Nuevo pago fijo</button>
+  <div class="card"><h2>${ic('pie',20)}Reparto de cada ingreso</h2>
+  ${!S.bills.length?empty('pie','#5B3FD9','Sin pagos todavía','Crea uno y dile qué porcentaje de cada ingreso le toca'):`
+  <div class="stack">${S.bills.filter(b=>pctOf(b)>0).map(b=>`<i style="width:${pctOf(b)}%;background:${billC(b)}"></i>`).join('')}</div>
+  <div class="legend">${S.bills.filter(b=>pctOf(b)>0).map(b=>`<span><i style="background:${billC(b)}"></i>${esc(b.name)} ${pctOf(b)}%</span>`).join('')}<span><i style="background:#D7DBEE"></i>Libre ${Math.max(0,100-tp)}%</span></div>
+  ${tp>100?`<p class="exp b sm mt2">Tus porcentajes suman más de 100%. Baja alguno.</p>`:''}`}</div>
+  ${groups.map(g=>`<div class="gh">${badge(g.i,g.c,34)}<b>${g.n}</b><span class="muted sm">· ${g.items.length} ${g.items.length===1?'pago':'pagos'} · ${g.items.reduce((s,x)=>s+pctOf(x.b),0)}% del ingreso</span></div>${g.items.map(billCard).join('')}`).join('')}
+  <div class="card"><h2>${ic('bell',20)}Recordatorios en tu celular</h2><p class="muted mb sm">Crea avisos en el calendario de este celular: uno el día antes y otro el mismo día a las 8 a. m. Cada uno lo hace en su propio celular y le avisa lo que le toca a él o ella.</p>
+  <button class="btn soft" onclick="A.ics()">${ic('download',18)}Agregar recordatorios al calendario</button></div>`;
+}
+function newBillModal(){
+  const b=U.bill,mx=100-totalPct(),ow=(o,l)=>`<button class="chip ${b.owner===o?'on':''}" onclick="A.billO('${o}')">${l}</button>`;
+  return `<div class="modal ${U.fx==='modal'?'in':''}" onclick="if(event.target===this)A.newClose()"><div><div class="grab"></div><div class="row sb mb"><h2 style="margin:0">Nuevo pago fijo</h2><button class="chip" onclick="A.newClose()">${ic('x',18)}</button></div>
+  <div class="row wrap mb">${SUGG.map((s,i)=>`<button class="chip ${b.name===s[0]?'on':''}" onclick="A.billS(${i})">${s[0]}</button>`).join('')}</div>
+  <input id="bn" placeholder="Nombre (ej. Arriendo)" value="${esc(b.name)}" oninput="U.bill.name=this.value">
+  <input id="ba" class="mt2" inputmode="numeric" placeholder="Valor" value="${esc(b.amt)}" oninput="U.bill.amt=this.value">
+  <div class="muted sm b mt mb">Categoría</div><div class="row wrap">${CATB.map(([n,i,c])=>`<button class="chip ${b.cat===n?'on':''}" style="--c:${c}" onclick="A.billCat('${n}')">${ic(i,16)}${n}</button>`).join('')}</div>
+  <div class="muted sm b mt mb">¿Quién lo paga?</div><div class="row wrap">${ow('c',esc(S.names.c))}${ow('j',esc(S.names.j))}${ow('a','Los dos')}</div>
+  <div class="muted sm b mt mb">¿Cada cuánto?</div><div class="row wrap"><button class="chip ${b.freq==='mensual'?'on':''}" onclick="A.billF('mensual')">Mensual</button><button class="chip ${b.freq==='quincenal'?'on':''}" onclick="A.billF('quincenal')">Quincenal</button></div>
+  <div class="muted sm mt mb">${b.freq==='mensual'?'Día del mes en que vence':'Primer día de pago (1 al 15). El segundo es 15 días después'}</div>
+  <input id="bd" inputmode="numeric" value="${esc(b.day)}" oninput="U.bill.day=this.value">
+  <div class="pcbox"><div class="row sb"><span class="b sm">Porcentaje de cada ingreso</span><span class="pill" id="npl">${Math.min(b.pct,mx)}%</span></div>
+  <input type="range" id="npr" min="0" max="${mx}" step="1" value="${Math.min(b.pct,mx)}" oninput="U.bill.pct=+this.value;document.getElementById('npl').textContent=this.value+'%'">
+  <div class="muted sm">Te queda ${mx}% disponible de cada ingreso</div></div>
+  <button class="btn mt" onclick="A.addBill()">${ic('check',18)}Guardar pago</button></div></div>`;
+}
+function payModal(){
+  const b=S.bills.find(x=>x.id===U.pay);if(!b)return '';
+  const sv=b.saved||0,nx=firstOcc(b,currentDue(b),false);
+  return `<div class="modal ${U.fx==='modal'?'in':''}" onclick="if(event.target===this)A.payClose()"><div><div class="grab"></div>
+  <div class="row gap mb">${badge(billIc(b),billC(b),50)}<div><div class="b" style="font-size:18px">${esc(b.name)}</div><div class="muted b">${money(b.amount)}</div></div></div>
+  <h2>Pagado en totalidad</h2>
+  <p class="muted mb">El contador vuelve a $0 y empieza de nuevo hasta el ${nx.getDate()} de ${MONTHS[nx.getMonth()]}.</p>
+  <button class="btn" onclick="A.payDone(false)">${ic('check',18)}Sí, pagado en totalidad</button>
+  <p class="muted sm mt2 mb">${sv?`De lo libre solo se descuentan los ${money(sv)} que ya tenías apartados.`:'No se descuenta nada de lo libre.'}</p>
+  <button class="btn soft" onclick="A.payDone(true)">Pagado, y descontar los ${money(b.amount)} completos de lo libre</button>
+  <button class="btn dg mt2" onclick="A.payClose()">Cancelar</button></div></div>`;
+}
+function settings(){
+  const mine=(p)=>`<button class="chip ${S.me===p?'on':''}" onclick="A.me('${p}')">${esc(S.names[p])}</button>`;
+  return `<div class="card"><h2>${ic('user',20)}Este celular es de</h2><div class="row gap">${mine('c')}${mine('j')}</div>
+  <p class="muted sm mt2 mb">Los pagos que registres aquí se anotan a esa persona.</p>
+  <input id="n-c" value="${esc(S.names.c)}" onchange="A.names('c',this.value.trim())"><input id="n-j" class="mt2" value="${esc(S.names.j)}" onchange="A.names('j',this.value.trim())"></div>
+  <div class="card"><h2>${ic('pie',20)}Cómo se reparte el dinero</h2><p class="muted sm">Cada pago fijo tiene su propio porcentaje. Lo ajustas en la pestaña <b>Pagos</b>, con la barra de cada pago.</p>
+  <button class="btn soft mt" onclick="A.tab(2)">Ir a Pagos</button></div>
+  <div class="card"><h2>${ic('users',20)}Código de pareja</h2><div class="code">${fmtCode(S.code)}</div><div class="row gap mt"><button class="btn" onclick="A.share()">${ic('share',18)}Enviar a mi pareja</button><button class="btn soft auto" onclick="A.copy()" aria-label="Copiar">${ic('copy',18)}</button></div>
+  <p class="muted sm mt2">Quien tenga este código puede ver y cambiar los datos. No lo publiques.</p></div>
+  <div class="card"><h2>${ic('download',20)}Instalar como app</h2>${installEv?`<button class="btn" onclick="A.install()">Instalar Nuestro Bolsillo</button>`:`<p class="muted sm">En Chrome toca el menú ⋮ y elige <b>Instalar app</b> o <b>Agregar a la pantalla de inicio</b>.</p>`}</div>
+  <button class="btn dg mb" onclick="A.resetNums()">${ic('refresh',18)}Reiniciar números a cero</button><button class="btn dg" onclick="A.leave()">Desconectar este celular</button>`;
+}
+
+const TABS=[['Inicio','home'],['Calendario','calendar'],['Pagos','wallet'],['Ajustes','settings']];
+function view(){
+  if(!S.code||!S.me)return welcome();
+  const pend=S.pending.filter(p=>!p.done),hotN=S.bills.filter(b=>dueInfo(b).n<=0).length,views=[home,calendar,bills,settings];
+  return `${U.err?`<div class="err">${esc(U.err)}</div>`:''}
+  ${pend.length&&U.tab!==0?`<div class="banner" onclick="A.tab(0)"><span class="row gap">${ic('bell',20)}Tienes ${money(sum(pend,'amount'))} por apartar</span><span>Ver</span></div>`:''}
+  ${hotN&&U.tab!==0?`<div class="banner red" onclick="A.tab(0)"><span class="row gap">${ic('alert',20)}${hotN} ${hotN===1?'pago':'pagos'} de hoy o atrasado${hotN===1?'':'s'}</span><span>Ver</span></div>`:''}
+  <main class="${U.fx==='page'?'enter':''}">${U.tab!==0?`<h1>${TABS[U.tab][0]}</h1>`:''}${views[U.tab]()}</main>
+  <nav class="tabs">${TABS.map(([t,i],n)=>`<button class="${U.tab===n?'on':''}" onclick="A.tab(${n})">${ic(i,23)}${t}</button>`).join('')}</nav>
+  ${U.day?daySheet():''}${U.newBill?newBillModal():''}${U.pay?payModal():''}`;
+}
+function render(){
+  const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart,keep=[...document.querySelectorAll('.sheet,.modal>div')].map(e=>e.scrollTop),sy=window.scrollY;
+  const free=totals().free;
+  $('#app').innerHTML=welcomeOrView();
+  [...document.querySelectorAll('.sheet,.modal>div')].forEach((e,i)=>{if(keep[i])e.scrollTop=keep[i]});window.scrollTo(0,sy);
+  if(id){const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+  document.body.style.overflow=(U.day||U.newBill||U.pay)?'hidden':'';
+  const el=$('#freeNum');
+  if(el){const from=shown==null?free:shown;shown=free;
+    if(from!==free){const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=money(from+(free-from)*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+  U.fx=null;
+}
+const welcomeOrView=()=>view();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+listen();render();
+</script>
+</body>
+</html>
