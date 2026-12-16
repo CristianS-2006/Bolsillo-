@@ -136,7 +136,7 @@ function addIncome({person,amount,method,date,note,source}){
 }
 function removeIncome(id){
   const b=writeBatch(db),p=S.pending.find(x=>x.incomeId===id);
-  if(p){if(!p.done)p.allocations.forEach(a=>{if(S.bills.some(x=>x.id===a.billId))b.update(dref('bills',a.billId),{saved:increment(-a.amount)})});b.delete(dref('pending',p.id))}
+  if(p){p.allocations.forEach(a=>{if(S.bills.some(x=>x.id===a.billId))b.update(dref('bills',a.billId),{saved:increment(-a.amount)})});b.delete(dref('pending',p.id))}
   b.delete(dref('incomes',id));b.commit().catch(fail);
 }
 function payBill(id){
