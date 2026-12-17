@@ -254,7 +254,7 @@ function removeIncome(id){
 }
 function payBill(bl,full){
   const amt=full?bl.amount:(bl.saved||0),b=writeBatch(db);
-  if(amt>0)b.set(dref('expenses',uid()),{date:ymd(new Date()),amount:amt,category:'Pagos fijos',method:'Otro',note:bl.name,createdAt:Date.now()});
+  if(amt>0)b.set(dref('expenses',uid()),{date:ymd(new Date()),amount:amt,category:'Pagos fijos',method:'Otro',note:bl.name,by:S.me,createdAt:Date.now()});
   b.update(dref('bills',bl.id),{saved:0,paidUntil:ymd(currentDue(bl))});b.commit().catch(fail);
 }
 function makeIcs(){
@@ -292,6 +292,19 @@ $('#proofIn').addEventListener('change',async ev=>{
 });
 const finish=id=>setDoc(dref('pending',id),{done:true,doneAt:Date.now()},{merge:true}).catch(fail);
 
+/* ---------- avisos (notificaciones push) ---------- */
+const VAPID='BCYtDpxSO9G9vV-2iy9Ggi01vzQKeno4UXfxNeA3aPDl_wm9t14zcJeYXkQU0y9Z1HLezh8DtfxGHRRLd5XEjWY';
+const b64u=u=>{const s=(u+'='.repeat((4-u.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'),r=atob(s);return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const pushOK=()=>('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+async function devId(ep){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ep));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}
+function savePush(sub){if(!S.code||!S.me)return;const j=sub.toJSON();devId(j.endpoint).then(id=>setDoc(dref('devices',id),{me:S.me,endpoint:j.endpoint,keys:j.keys,updatedAt:Date.now()},{merge:true}).catch(()=>{}))}
+async function refreshPush(){
+  if(!pushOK()){U.push='nosup';render();return}
+  if(Notification.permission==='denied'){U.push='denied';render();return}
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();U.push=(sub&&Notification.permission==='granted')?'on':'off';if(U.push==='on')savePush(sub)}catch(e){U.push='off'}
+  render();
+}
+
 /* ---------- acciones ---------- */
 const clampPct=(v,skip)=>Math.max(0,Math.min(Math.round(Number(v)||0),100-totalPct(skip)));
 window.A={
@@ -301,7 +314,7 @@ window.A={
   incM:(m,p)=>{U.inc[p].m=m;render()},expM:m=>{U.exp.m=m;render()},expC:c=>{U.exp.c=c;render()},
   addInc:p=>{const a=toNum(U.inc[p].amt);if(!a)return;addIncome({person:p,amount:a,method:U.inc[p].m,date:U.day});U.inc[p].amt='';render();toast('Pago agregado')},
   delInc:id=>removeIncome(id),
-  addExp:()=>{const a=toNum(U.exp.amt);if(!a)return;setDoc(dref('expenses',uid()),{date:U.day,amount:a,note:U.exp.note,method:U.exp.m,category:U.exp.c,createdAt:Date.now()}).catch(fail);U.exp.amt='';U.exp.note='';render();toast('Gasto agregado')},
+  addExp:()=>{const a=toNum(U.exp.amt);if(!a)return;setDoc(dref('expenses',uid()),{date:U.day,amount:a,note:U.exp.note,method:U.exp.m,category:U.exp.c,by:S.me,createdAt:Date.now()}).catch(fail);U.exp.amt='';U.exp.note='';render();toast('Gasto agregado')},
   delExp:id=>{writeBatch(db).delete(dref('expenses',id)).commit().catch(fail)},
   billF:f=>{U.bill.freq=f;render()},billO:o=>{U.bill.owner=o;render()},billCat:c=>{U.bill.cat=c;render()},
   billS:i=>{const s=SUGG[i];U.bill.name=s[0];U.bill.cat=s[1];render()},
@@ -326,12 +339,21 @@ window.A={
     addIncome({person:S.me,amount:a,method:m,date:ymd(new Date()),note:t.slice(0,90),source:'texto pegado'});U.paste='';render();toast(`Entraron ${money(a)}`)},
   create:()=>{const al='abcdefghjkmnpqrstuvwxyz23456789',r=new Uint32Array(20);crypto.getRandomValues(r);setCode([...r].map(x=>al[x%al.length]).join(''))},
   join:()=>{const c=U.join.toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<12){toast('Ese código se ve muy corto');return}setCode(c)},
-  me:p=>{S.me=p;ls.set('nb_me',p);U.fx='page';render()},
+  me:p=>{S.me=p;ls.set('nb_me',p);U.fx='page';render();refreshPush()},
   names:(p,v)=>{S.names[p]=v||S.names[p];saveSettings();render()},
   copy:()=>{navigator.clipboard.writeText(S.code).then(()=>toast('Código copiado'),()=>toast('No pude copiar'))},
   share:()=>{const t=`Nuestro Bolsillo\nMi código: ${S.code}`;navigator.share?navigator.share({text:t}).catch(()=>{}):A.copy()},
   leave:()=>{if(confirm('Este celular dejará de ver los datos hasta que escribas el código otra vez. Los datos NO se borran.')){unsub.forEach(f=>f());ls.del('nb_code');ls.del('nb_me');S.code=null;S.me=null;S.incomes=[];S.expenses=[];S.bills=[];S.pending=[];U.fx='page';render()}},
-  install:()=>{if(installEv){installEv.prompt();installEv=null}}
+  install:()=>{if(installEv){installEv.prompt();installEv=null}},
+  pushOn:async()=>{if(!pushOK()){toast('Este navegador no permite avisos');return}
+    try{const p=await Notification.requestPermission();if(p!=='granted'){U.push=p==='denied'?'denied':'off';render();toast('Sin permiso no puedo avisarte');return}
+      const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+      if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+      savePush(sub);U.push='on';render();toast('Avisos activados')}catch(e){toast('No se pudo activar: '+(e.message||e))}},
+  pushOff:async()=>{try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+      if(sub){const id=await devId(sub.endpoint);await sub.unsubscribe();writeBatch(db).delete(dref('devices',id)).commit().catch(()=>{})}
+      U.push='off';render();toast('Avisos desactivados')}catch(e){toast('No se pudo desactivar')}},
+  pushTest:async()=>{try{const reg=await navigator.serviceWorker.ready;await reg.showNotification('Prueba de avisos',{body:'Así te va a avisar Nuestro Bolsillo.',icon:'icon-192.png',badge:'icon-192.png',vibrate:[120,60,120]})}catch(e){toast('No pude mostrar el aviso')}}
 };
 function setCode(c){S.code=c;ls.set('nb_code',c);listen();U.fx='page';render()}
 
@@ -474,6 +496,11 @@ function settings(){
   <button class="btn soft mt" onclick="A.tab(2)">Ir a Pagos</button></div>
   <div class="card"><h2>${ic('users',20)}Código de pareja</h2><div class="code">${fmtCode(S.code)}</div><div class="row gap mt"><button class="btn" onclick="A.share()">${ic('share',18)}Enviar a mi pareja</button><button class="btn soft auto" onclick="A.copy()" aria-label="Copiar">${ic('copy',18)}</button></div>
   <p class="muted sm mt2">Quien tenga este código puede ver y cambiar los datos. No lo publiques.</p></div>
+  <div class="card"><h2>${ic('bell',20)}Avisos en este celular</h2>
+  ${U.push==='nosup'?`<p class="muted sm">Este navegador no permite avisos. Abre la app desde Chrome.</p>`:
+    U.push==='denied'?`<p class="exp b sm">Los avisos están bloqueados. En Chrome: menú ⋮ → Configuración → Configuración de sitios → Notificaciones, y permite este sitio.</p>`:
+    U.push==='on'?`<p class="inc b sm mb">Avisos activados en este celular</p><button class="btn soft mb" onclick="A.pushTest()">Probar aviso</button><button class="btn dg" onclick="A.pushOff()">Desactivar</button>`:
+    `<p class="muted sm mb">Te avisa de los pagos de hoy, de los atrasados (con los días de mora) y de lo que registre tu pareja.</p><button class="btn" onclick="A.pushOn()">${ic('bell',18)}Activar avisos</button>`}</div>
   <div class="card"><h2>${ic('download',20)}Instalar como app</h2>${installEv?`<button class="btn" onclick="A.install()">Instalar Nuestro Bolsillo</button>`:`<p class="muted sm">En Chrome toca el menú ⋮ y elige <b>Instalar app</b> o <b>Agregar a la pantalla de inicio</b>.</p>`}</div>
   <button class="btn dg mb" onclick="A.resetNums()">${ic('refresh',18)}Reiniciar números a cero</button><button class="btn dg" onclick="A.leave()">Desconectar este celular</button>`;
 }
@@ -503,7 +530,8 @@ function render(){
 }
 const welcomeOrView=()=>view();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-listen();render();
+(function(){try{const p=new URLSearchParams(location.search),t=p.get('text')||p.get('title');if(t){U.paste=t;U.tab=0;history.replaceState(null,'',location.pathname);setTimeout(()=>{if(S.code&&S.me)toast('Revisa el mensaje y toca Registrar pago')},900)}}catch(e){}})();
+listen();render();refreshPush();
 </script>
 </body>
 </html>
